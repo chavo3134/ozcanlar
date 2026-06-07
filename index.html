@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Özcanlar Demir Sac Profil</title>
+  <style>
+    /* Temel sayfa stili */
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      color: #333;
+      line-height: 1.7;
+      background-color: #f6f9fc;
+    }
+    /* Başlık ve navigasyon */
+    header {
+      background-color: #072C44;
+      color: white;
+      padding: 20px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+    header .logo {
+      display: flex;
+      align-items: center;
+    }
+    header .logo img {
+      height: 110px;
+      width: auto;
+      margin-right: 20px;
+      object-fit: contain;
+    }
+    header .logo h1 {
+      margin: 0;
+      font-size: 26px;
+    }
+    nav a {
+      color: white;
+      margin: 0 12px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+    /* Hero bölümü */
+    .hero {
+      background-color: #0C1F2C;
+      color: white;
+      padding: 100px 20px;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 40px;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 18px;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    /* Genel bölüm stili */
+    section {
+      padding: 60px 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    section h2 {
+      font-size: 32px;
+      color: #072C44;
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    .two-col {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 50px;
+    }
+    .two-col .text {
+      flex: 1;
+      min-width: 280px;
+      padding: 20px;
+    }
+    .two-col .text h3 {
+      font-size: 26px;
+      color: #0078A0;
+      margin-top: 0;
+    }
+    .two-col .text p {
+      margin: 12px 0;
+      font-size: 15px;
+    }
+    .two-col .image {
+      flex: 1;
+      min-width: 280px;
+      padding: 20px;
+    }
+    .two-col .image img {
+      width: 100%;
+      border-radius: 8px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    /* Scroll animasyon sınıfları */
+    .scroll {
+      opacity: 0;
+      transition: all 1.2s ease-out;
+    }
+    .scroll-left {
+      transform: translateX(-120px);
+    }
+    .scroll-right {
+      transform: translateX(120px);
+    }
+    .scroll-up {
+      transform: translateY(80px);
+    }
+    .scrolled-in {
+      opacity: 1 !important;
+      transform: translateX(0) translateY(0) !important;
+    }
+    /* Değerler listesi */
+    .values ul { list-style: disc; padding-left: 20px; }
+    .values li { margin-bottom: 10px; }
+    /* Katalog listesi */
+    .catalog-list ul { list-style: disc; padding-left: 20px; }
+    .catalog-list li { margin-bottom: 8px; }
+    /* Harita kapsayıcı */
+    .map {
+      width: 100%;
+      height: 300px;
+      margin-top: 20px;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+    .map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    /* İletişim bölümü */
+    .contact-section {
+      background-color: #072C44;
+      color: white;
+      padding: 60px 30px;
+    }
+    .contact-section a {
+      color: #AEE2F3;
+      text-decoration: none;
+    }
+    .contact-section a:hover {
+      text-decoration: underline;
+    }
+    /* Footer */
+    footer {
+      background-color: #0C1F2C;
+      color: white;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+    /* Whatsapp butonu */
+    .whatsapp-btn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 30px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      z-index: 999;
+    }
+    /* Responsive ayarlar */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 32px; }
+      nav { text-align: center; width: 100%; }
+      nav a { display: inline-block; margin: 6px 8px; }
+      .two-col { flex-direction: column; }
+      .scroll {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Başlık ve navigasyon -->
+  <header id="home">
+    <div class="logo">
+      <img src="logo_small.png" alt="Şirket Logosu">
+      <h1>Özcanlar Demir Sac Profil Ltd.Şti.</h1>
+    </div>
+    <nav>
+      <a href="#home">Anasayfa</a>
+      <a href="#about">Hakkımızda</a>
+      <a href="#vision-mission">Vizyon &amp; Misyon</a>
+      <a href="#values">Değerlerimiz</a>
+      <a href="#products">Ürünler</a>
+      <a href="#catalog">Katalog</a>
+      <a href="#contact">İletişim</a>
+    </nav>
+  </header>
+  <!-- Hero bölümü -->
+  <section class="hero">
+    <h1>Demir Çelikte Güven ve Kalitenin Adresi</h1>
+    <p>35 yılı aşkın tecrübemiz ve modern tesislerimizle, demir çelik sektöründe güvenilir çözümler sunuyoruz. Müşterilerimize sadece ürün değil, aynı zamanda sürdürülebilir ve yenilikçi hizmet sunmayı amaçlıyoruz.</p>
+  </section>
+  <!-- Hakkımızda -->
+  <section id="about">
+    <h2>Hakkımızda</h2>
+    <div class="two-col scroll scroll-right">
+      <div class="image">
+        <img src="hakkimizda.jpg" alt="Hakkımızda görseli">
+      </div>
+      <div class="text">
+        <h3>35 Yıllık Tecrübe</h3>
+        <p>1980’li yıllarda küçük bir atölyede sac ve profil üretimiyle başlayan serüvenimiz, bugün modern tesislerde geniş bir ürün yelpazesiyle devam ediyor. Müşteri odaklı yaklaşımımız ve yenilikçi üretim anlayışımız sayesinde sektörde güvenilir bir marka haline geldik.</p>
+        <p>Yıllar içinde artırdığımız üretim kapasitemiz ve teknoloji yatırımlarımız sayesinde, demir ve çelik sektöründeki yenilikleri yakından takip ediyor ve ürünlerimize yansıtıyoruz. Sac, profil, boru, köşebent ve NPU/IPE gibi çok sayıda ürünü dünya standartlarında kalitede üretmenin gururunu yaşıyoruz.</p>
+        <p>Kaliteye verdiğimiz önem ve müşteri memnuniyetini ön planda tutan hizmet anlayışımız, bizi sektörümüzde tercih edilen bir iş ortağı haline getiriyor.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Vizyon & Misyon -->
+  <section id="vision-mission" class="mission-vision">
+    <h2>Vizyon ve Misyon</h2>
+    <div class="two-col scroll scroll-left">
+      <div class="text">
+        <h3>Vizyonumuz</h3>
+        <p>Çelik sektöründe sürdürülebilir üretim ve inovasyon odaklı yaklaşım ile geleceğin ihtiyaçlarına uygun çözümler üretmek; çevreye duyarlı, ekonomik ve teknolojik açıdan üstün ürünler geliştirerek sektörde lider ve örnek bir kuruluş olmak.</p>
+        <h3>Misyonumuz</h3>
+        <p>Müşterilerimizin ihtiyaçlarını en iyi şekilde anlayarak, yüksek kalite standartlarında ve uygun maliyetle çelik ürünleri sunmak; çalışanlarımızın gelişimine yatırım yapmak; topluma ve çevreye karşı sorumluluk bilinciyle hareket ederek ülke ekonomisine katkı sağlamak.</p>
+      </div>
+      <div class="image">
+        <img src="vizyon.jpg" alt="Vizyon ve Misyon görseli">
+      </div>
+    </div>
+  </section>
+  <!-- Değerlerimiz -->
+  <section id="values" class="values">
+    <h2>Değerlerimiz</h2>
+    <div class="two-col scroll scroll-right">
+      <div class="image">
+        <img src="profil.jpg" alt="Değerler görseli">
+      </div>
+      <div class="text">
+        <p>Şirketimizin temelini oluşturan değerler tüm iş süreçlerimize yön verir. Güvenilirlik, kalite, inovasyon, sürdürülebilirlik ve insan odaklılık ilkeleri doğrultusunda, çalışanlarımızla birlikte gelişmeye devam ediyoruz.</p>
+        <ul>
+          <li><strong>Güvenilirlik:</strong> Söz verdiğimiz süre ve şartlarda hizmet sunarız.</li>
+          <li><strong>Kalite:</strong> Uluslararası standartlara uygun üretim yaparız.</li>
+          <li><strong>İnovasyon:</strong> Teknoloji ve yenilikçiliği süreçlerimize entegre ederiz.</li>
+          <li><strong>Sürdürülebilirlik:</strong> Çevre dostu üretim ve kaynak kullanımı hedefleriz.</li>
+          <li><strong>İnsan Odaklılık:</strong> Çalışan ve müşteri memnuniyetini ön planda tutarız.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <!-- Ürünler -->
+  <section id="products">
+    <h2>Ürünlerimiz</h2>
+    <!-- Sac -->
+    <div class="two-col scroll scroll-left">
+      <div class="image">
+        <img src="sac.jpg" alt="Sac ürünleri">
+      </div>
+      <div class="text">
+        <h3>Sac</h3>
+        <p>Farklı kalınlık ve ebatlarda ürettiğimiz saclarımız, otomotiv, makine ve inşaat sektörlerinde yaygın olarak kullanılır. Yüksek dayanım ve kaliteli yüzey sağlamak üzere modern tesislerde üretilir.</p>
+      </div>
+    </div>
+    <!-- Profil -->
+    <div class="two-col scroll scroll-right">
+      <div class="image">
+        <img src="profil.jpg" alt="Profil ürünleri">
+      </div>
+      <div class="text">
+        <h3>Profil</h3>
+        <p>Kare, dikdörtgen ve özel kesitli profillerimiz, yapı ve sanayi uygulamalarında güvenilir bir taşıyıcı görev görür. Çeşitli ölçü ve kesit seçenekleri mevcuttur.</p>
+      </div>
+    </div>
+    <!-- Boru -->
+    <div class="two-col scroll scroll-left">
+      <div class="image">
+        <img src="boru.jpg" alt="Boru ürünleri">
+      </div>
+      <div class="text">
+        <h3>Boru</h3>
+        <p>Yuvarlak ve köşeli borularımız su, gaz ve yapı sektörlerinde geniş kullanım alanına sahiptir. Korozyon direnci ve dayanıklılığı ile öne çıkar.</p>
+      </div>
+    </div>
+    <!-- Köşebent -->
+    <div class="two-col scroll scroll-right">
+      <div class="image">
+        <img src="kosebent.jpg" alt="Köşebent ürünleri">
+      </div>
+      <div class="text">
+        <h3>Köşebent</h3>
+        <p>Taşıyıcı ve destekleyici eleman olarak kullanılan çelik köşebentlerimiz, yüksek mukavemet sağlar. Çeşitli ebatlarda ve kalınlıklarda sunulur.</p>
+      </div>
+    </div>
+    <!-- NPU / IPE -->
+    <div class="two-col scroll scroll-left">
+      <div class="image">
+        <img src="npu_ipe.jpg" alt="NPU/IPE ürünleri">
+      </div>
+      <div class="text">
+        <h3>NPU / IPE</h3>
+        <p>Büyük ölçekli projelerin vazgeçilmezi olan NPU ve IPE profillerimiz, köprü, fabrika ve yüksek binalarda taşıyıcı kolon ve kiriş olarak kullanılır.</p>
+      </div>
+    </div>
+  </section>
+  <!-- Katalog -->
+  <section id="catalog">
+    <h2>Katalog</h2>
+    <div class="two-col scroll scroll-left">
+      <div class="text catalog-list">
+        <p>Teknik özellikler, ölçü tabloları ve kullanım alanlarına dair detaylar için kataloğumuzu inceleyebilirsiniz.</p>
+        <ul>
+          <li><strong>Sac:</strong> İnşaat ve otomotiv sektörlerinde kaplama ve yapı malzemesi olarak kullanılır.</li>
+          <li><strong>Profil:</strong> Çelik konstrüksiyonlar ve mobilya sistemlerinde vazgeçilmezdir.</li>
+          <li><strong>Boru:</strong> Sıvı ve gaz hatlarında, iskelet ve taşıyıcı sistemlerde kullanılır.</li>
+          <li><strong>Köşebent:</strong> Yapı güçlendirme ve makine imalatında tercih edilir.</li>
+          <li><strong>NPU / IPE:</strong> Büyük ölçekli yapı projelerinde taşıyıcı eleman olarak kullanılır.</li>
+        </ul>
+      </div>
+      <div class="image">
+        <img src="sac.jpg" alt="Katalog görseli">
+      </div>
+    </div>
+  </section>
+  <!-- İletişim -->
+  <section id="contact" class="contact-section">
+    <h2>İletişim</h2>
+    <p><strong>Adres:</strong> 1244. Sk., 06374 Ankara, Yenimahalle Türkiye</p>
+    <p><strong>Telefon:</strong> <a href="tel:+905396817061">+90 539 681 70 61</a></p>
+    <p><strong>E-posta:</strong> <a href="mailto:info@ozcanlardemir.com">info@ozcanlardemir.com</a></p>
+    <p>Sorularınız için bizimle iletişime geçmekten çekinmeyin. Ekibimiz size en kısa sürede dönüş yapacaktır.</p>
+
+    <!-- Harita bölümü -->
+    <div class="map scroll scroll-left">
+      <iframe
+        src="https://maps.google.com/maps?q=1244.%20Sk.%2060374%20Ankara%20Yenimahalle%20Türkiye&output=embed"
+        allowfullscreen
+        loading="lazy"
+      ></iframe>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Özcanlar Demir Sac Profil Ltd.Şti. Tüm hakları saklıdır.</p>
+  </footer>
+  <!-- WhatsApp Butonu -->
+  <a href="https://wa.me/905396817061" class="whatsapp-btn" target="_blank" aria-label="WhatsApp İletişim">&#x1F4AC;</a>
+  <!-- JavaScript: IntersectionObserver -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      if (window.innerWidth <= 768) return;
+      const elements = document.querySelectorAll('.scroll');
+      const observer = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('scrolled-in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      elements.forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
